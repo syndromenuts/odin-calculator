@@ -1,0 +1,100 @@
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function divide(a, b) {
+    return a / b;
+}
+
+function operate(num1, operator, num2) {
+    console.log(`${num1} ${operator} ${num2}`);
+    if (operator === "+") {
+        return add(num1, num2);
+    } else if (operator === "-") {
+        return subtract(num1, num2);
+    } else if (operator === "*") {
+        return multiply(num1, num2);
+    } else if (operator === "/") {
+        return divide(num1, num2);
+    }
+}
+
+function setDisplayText(num1, operator, num2) {
+    let text = "";
+    text += num1;
+    if (operator !== undefined) {
+        text += operator;
+    }
+    text += num2;
+
+    const displayText = document.querySelector("#expression");
+    displayText.value = text;
+}
+
+let num1 = "";
+let operator;
+let num2 = "";
+
+const numberButtons = document.querySelector("#numbers");
+numberButtons.addEventListener("click", event => {
+    if (event.target.id === "numbers") {
+        return;
+    }
+    
+    if (operator === undefined) {
+        num1 += event.target.textContent;
+    } else {
+        num2 += event.target.textContent;
+    }
+    setDisplayText(num1, operator, num2);
+});
+
+const operatorButtons = document.querySelector("#operators");
+operatorButtons.addEventListener("click", event => {
+    if (event.target.id === "operators") {
+        return;
+    }
+
+    if (num1 !== "" && num1 !== "-" && operator === undefined) {
+        // Only use operator is there is a num1
+        operator = event.target.textContent;
+    } else if (num1 === "" && operator === undefined && num2 === "" && event.target.textContent === "-") {
+        // Only change num1 if "-" is selected and num1 is empty
+        num1 += event.target.textContent;
+    } else if (num1 !== "" && num1 !== "-" && operator !== undefined && num2 === "" && event.target.textContent === "-") {
+        // Only change num2 if "-" is selected and num2 is empty
+        num2 += event.target.textContent;
+    } else if (num1 !== "" && num1 !== "-" && operator !== undefined && num2 !== "" && num2 !== "-") {
+        // Evaluate expression if num1, operator, and num2 are all chosen correctly
+        num1 = operate(+num1, operator, +num2);
+        operator = event.target.textContent;
+        num2 = "";
+    }
+    setDisplayText(num1, operator, num2);
+});
+
+const evaluateButton = document.querySelector("#evaluate");
+evaluateButton.addEventListener("click", () => {
+    if (num1 !== "" && operator !== undefined && num2 !== "") {
+        num1 = operate(+num1, operator, +num2);
+        operator = undefined;
+        num2 = "";
+    }
+    setDisplayText(num1, operator, num2);
+});
+
+const clearButton = document.querySelector("#clear");
+clearButton.addEventListener("click", () => {
+    num1 = "";
+    operator = undefined;
+    num2 = "";
+    setDisplayText(num1, operator, num2);
+});
