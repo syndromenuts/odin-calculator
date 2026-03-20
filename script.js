@@ -15,7 +15,6 @@ function divide(a, b) {
 }
 
 function operate(num1, operator, num2) {
-    console.log(`${num1} ${operator} ${num2}`);
     if (operator === "+") {
         return add(num1, num2);
     } else if (operator === "-") {
@@ -95,7 +94,11 @@ evaluateButton.addEventListener("click", () => {
         alert("Cannot divide by zero");
         setDisplayText("", "", "");
     } else if (num1 !== "" && operator !== undefined && num2 !== "") {
-        num1 = operate(+num1, operator, +num2);
+        num1 = operate(+num1, operator, +num2).toString();
+        const DECIMALS = 2;
+        if (num1.split(".")[1].length > DECIMALS) {
+            num1 = Number(num1).toFixed(DECIMALS);
+        }
         operator = undefined;
         num2 = "";
         evaluated = true;
