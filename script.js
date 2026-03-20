@@ -42,14 +42,19 @@ function setDisplayText(num1, operator, num2) {
 let num1 = "";
 let operator;
 let num2 = "";
+let evaluated = false;
 
 const numberButtons = document.querySelector("#numbers");
 numberButtons.addEventListener("click", event => {
     if (event.target.id === "numbers") {
         return;
     }
-    
-    if (operator === undefined) {
+
+    if (evaluated && operator === undefined) {
+        // Replace evaluated number
+        num1 = event.target.textContent;
+        evaluated = false;
+    } else if (operator === undefined) {
         num1 += event.target.textContent;
     } else {
         num2 += event.target.textContent;
@@ -83,12 +88,19 @@ operatorButtons.addEventListener("click", event => {
 
 const evaluateButton = document.querySelector("#evaluate");
 evaluateButton.addEventListener("click", () => {
-    if (num1 !== "" && operator !== undefined && num2 !== "") {
+    if (operator === "/" && num2 === "0") {
+        num1 = "";
+        operator = undefined;
+        num2 = "";
+        alert("Cannot divide by zero");
+        setDisplayText("", "", "");
+    } else if (num1 !== "" && operator !== undefined && num2 !== "") {
         num1 = operate(+num1, operator, +num2);
         operator = undefined;
         num2 = "";
+        evaluated = true;
+        setDisplayText(num1, operator, num2);
     }
-    setDisplayText(num1, operator, num2);
 });
 
 const clearButton = document.querySelector("#clear");

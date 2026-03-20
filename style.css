@@ -1,0 +1,112 @@
+* {
+    font-family: "Menlo", "Monaco", sans-serif;
+}
+
+#calculator {
+    width: 400px;
+    background-color: #eaeaea;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+    border-radius: 9px;
+}
+
+#expression {
+    height: 220px;
+    text-align: right;
+    box-sizing: border-box;
+    font-size: 95px;
+    padding-top: 75px;
+    padding-right: 14px;
+    padding-left: 14px;
+    padding-bottom: 12px;
+    border: none;
+    border-radius: 7px;
+}
+
+#buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+#buttons * {
+    border: none;
+    border-radius: 8px;
+}
+
+#numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    padding-left: 11px;
+    padding-top: 30px;
+    padding-bottom: 13px;
+    flex-grow: 0;
+}
+
+#numbers button {
+    height: 80px;
+    width: 80px;
+    font-size: 45px;
+    background-color: #ffaa16;
+    color: white;
+    font-weight: bold;
+}
+
+#numbers button:hover {
+    background-color: #ffbd4a;
+}
+
+#numbers button:active {
+    background-color: #d69c37;
+}
+
+#function-buttons {
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+    margin-top: 20px;
+    flex-shrink: 0;
+    width: 76px;
+    gap: 11px;
+}
+
+#function-buttons button {
+    background-color: #ff960c;
+    color: white;
+    font-weight: bold;
+}
+
+#function-buttons button:hover {
+    background-color: #ffaa3c;
+}
+
+#function-buttons button:active {
+    background-color: #d07a0b;
+}
+
+#operators {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+#operators button {
+    display: block;
+    height: 51px;
+    font-size: 25px;
+}
+
+#function-buttons #clear {
+    height: 31px;
+    flex-shrink: 0;
+}
+
+#evaluate {
+    margin-left: -90px;
+    height: 80px;
+    font-size: 40px;
+}
