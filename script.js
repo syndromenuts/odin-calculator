@@ -96,7 +96,8 @@ evaluateButton.addEventListener("click", () => {
     } else if (num1 !== "" && operator !== undefined && num2 !== "") {
         num1 = operate(+num1, operator, +num2).toString();
         const DECIMALS = 2;
-        if (num1.split(".")[1].length > DECIMALS) {
+        let decimalPart = num1.split(".")[1]
+        if (decimalPart && decimalPart.length > DECIMALS) {
             num1 = Number(num1).toFixed(DECIMALS);
         }
         operator = undefined;
