@@ -34,8 +34,20 @@ function setDisplayText(num1, operator, num2) {
     }
     text += num2;
 
-    const displayText = document.querySelector("#expression");
-    displayText.value = text;
+    const expression = document.querySelector("#expression");
+    const containerWidth = expression.clientWidth
+    expression.innerHTML = text;
+
+    let fontSize = 95; // Starting size
+    expression.style.fontSize = fontSize + 'px';
+    
+    while (expression.scrollWidth > containerWidth && fontSize > 40) {
+        console.log(expression.scrollWidth);
+        fontSize--;
+        expression.style.fontSize = fontSize + 'px';
+    }
+
+    expression.scrollLeft = expression.scrollWidth;
 }
 
 let num1 = "";

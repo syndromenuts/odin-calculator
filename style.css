@@ -14,17 +14,24 @@
     border-radius: 9px;
 }
 
-#expression {
+#display {
     height: 220px;
-    text-align: right;
     box-sizing: border-box;
-    font-size: 95px;
-    padding-top: 75px;
     padding-right: 14px;
     padding-left: 14px;
-    padding-bottom: 12px;
     border: none;
     border-radius: 7px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+#expression {
+    font-size: 95px;
+    text-align: right;
+    overflow-y: auto;
+    margin-top: auto;
+    white-space: nowrap;
 }
 
 #buttons {
