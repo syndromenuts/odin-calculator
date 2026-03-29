@@ -150,4 +150,5 @@ clearButton.addEventListener("click", () => {
     num2 = "";
     enableDecimal();
     setDisplayText(num1, operator, num2);
+    setDisplayHistory("", "", "");
 });
