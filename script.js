@@ -61,13 +61,6 @@ function enableDecimal() {
 }
 
 function roundTwoDecimals(num) {
-    // const DECIMALS = 2;
-    // let decimalPart = num.split(".")[1]
-    // if (decimalPart && decimalPart.length > DECIMALS) {
-    //     return Number(num).toFixed(DECIMALS);
-    // }
-    // return num;
-
     return Math.round(num * 100) / 100;
 }
 

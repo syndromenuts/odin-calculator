@@ -71,6 +71,10 @@
     background-color: #d69c37;
 }
 
+#numbers button:disabled {
+    background-color: #ffce7a;
+}
+
 #function-buttons {
     display: flex;
     flex-direction: column;
@@ -82,7 +86,7 @@
 }
 
 #function-buttons button {
-    background-color: #ff960c;
+    background-color: #ff8000;
     color: white;
     font-weight: bold;
 }
