@@ -38,7 +38,7 @@ function setDisplayText(num1, operator, num2) {
     const containerWidth = expression.clientWidth
     expression.innerHTML = text;
 
-    let fontSize = 95; // Starting size
+    let fontSize = 96; // Starting size
     expression.style.fontSize = fontSize + 'px';
     
     while (expression.scrollWidth > containerWidth && fontSize > 40) {
@@ -62,6 +62,11 @@ function enableDecimal() {
 
 function roundTwoDecimals(num) {
     return Math.round(num * 100) / 100;
+}
+
+function setDisplayHistory(num1, operator, num2) {
+    const history = document.querySelector("#history");
+    history.textContent = `${num1} ${operator} ${num2}`;
 }
 
 let num1 = "";
@@ -110,6 +115,7 @@ operatorButtons.addEventListener("click", event => {
         num2 += event.target.textContent;
     } else if (num1 !== "" && num1 !== "-" && operator !== undefined && num2 !== "" && num2 !== "-") {
         // Evaluate expression if num1, operator, and num2 are all chosen correctly
+        setDisplayHistory(num1, operator, num2);
         num1 = roundTwoDecimals(operate(+num1, operator, +num2));
         operator = event.target.textContent;
         num2 = "";
@@ -127,6 +133,7 @@ evaluateButton.addEventListener("click", () => {
         alert("Cannot divide by zero");
         setDisplayText("", "", "");
     } else if (num1 !== "" && operator !== undefined && num2 !== "") {
+        setDisplayHistory(num1, operator, num2);
         num1 = roundTwoDecimals(operate(+num1, operator, +num2));
         operator = undefined;
         num2 = "";
