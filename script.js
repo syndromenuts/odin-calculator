@@ -50,6 +50,27 @@ function setDisplayText(num1, operator, num2) {
     expression.scrollLeft = expression.scrollWidth;
 }
 
+function disableDecimal() {
+    const decimalButton = document.querySelector("#decimal");
+    decimalButton.disabled = true;
+}
+
+function enableDecimal() {
+    const decimalButton = document.querySelector("#decimal");
+    decimalButton.disabled = false;
+}
+
+function roundTwoDecimals(num) {
+    // const DECIMALS = 2;
+    // let decimalPart = num.split(".")[1]
+    // if (decimalPart && decimalPart.length > DECIMALS) {
+    //     return Number(num).toFixed(DECIMALS);
+    // }
+    // return num;
+
+    return Math.round(num * 100) / 100;
+}
+
 let num1 = "";
 let operator;
 let num2 = "";
@@ -70,7 +91,12 @@ numberButtons.addEventListener("click", event => {
     } else {
         num2 += event.target.textContent;
     }
+
     setDisplayText(num1, operator, num2);
+
+    if (event.target.textContent === ".") {
+        disableDecimal();
+    }
 });
 
 const operatorButtons = document.querySelector("#operators");
@@ -82,6 +108,7 @@ operatorButtons.addEventListener("click", event => {
     if (num1 !== "" && num1 !== "-" && operator === undefined) {
         // Only use operator is there is a num1
         operator = event.target.textContent;
+        enableDecimal();
     } else if (num1 === "" && operator === undefined && num2 === "" && event.target.textContent === "-") {
         // Only change num1 if "-" is selected and num1 is empty
         num1 += event.target.textContent;
@@ -90,9 +117,10 @@ operatorButtons.addEventListener("click", event => {
         num2 += event.target.textContent;
     } else if (num1 !== "" && num1 !== "-" && operator !== undefined && num2 !== "" && num2 !== "-") {
         // Evaluate expression if num1, operator, and num2 are all chosen correctly
-        num1 = operate(+num1, operator, +num2);
+        num1 = roundTwoDecimals(operate(+num1, operator, +num2));
         operator = event.target.textContent;
         num2 = "";
+        enableDecimal();
     }
     setDisplayText(num1, operator, num2);
 });
@@ -106,17 +134,13 @@ evaluateButton.addEventListener("click", () => {
         alert("Cannot divide by zero");
         setDisplayText("", "", "");
     } else if (num1 !== "" && operator !== undefined && num2 !== "") {
-        num1 = operate(+num1, operator, +num2).toString();
-        const DECIMALS = 2;
-        let decimalPart = num1.split(".")[1]
-        if (decimalPart && decimalPart.length > DECIMALS) {
-            num1 = Number(num1).toFixed(DECIMALS);
-        }
+        num1 = roundTwoDecimals(operate(+num1, operator, +num2));
         operator = undefined;
         num2 = "";
         evaluated = true;
         setDisplayText(num1, operator, num2);
     }
+    enableDecimal();
 });
 
 const clearButton = document.querySelector("#clear");
@@ -124,5 +148,6 @@ clearButton.addEventListener("click", () => {
     num1 = "";
     operator = undefined;
     num2 = "";
+    enableDecimal();
     setDisplayText(num1, operator, num2);
 });
